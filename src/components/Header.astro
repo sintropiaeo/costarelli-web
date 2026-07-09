@@ -1,0 +1,127 @@
+---
+import { nav, whatsappUrl } from "../config";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="hd">
+  <div class="container hd__bar">
+    <a href="/" class="hd__brand" aria-label="Costarelli Telecomunicaciones — Inicio">
+      <span class="hd__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28">
+          <circle cx="16" cy="18" r="3" fill="#f2a24a" />
+          <path d="M11 14 a7 7 0 0 1 10 0" fill="none" stroke="#f2a24a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 11 a11 11 0 0 1 16 0" fill="none" stroke="#5fb7c9" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </span>
+      <span class="hd__name">Costarelli<em>Telecom</em></span>
+    </a>
+
+    <button class="hd__toggle" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="hd__nav" data-menu>
+      {nav.map((i) => (
+        <a href={i.href} class={`hd__link ${path === i.href ? "is-active" : ""}`}>{i.label}</a>
+      ))}
+      <a href={whatsappUrl} class="btn btn--primary hd__cta" target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 24, 38, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--t-on-dark);
+  }
+  .hd__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .hd__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+  .hd__name em {
+    font-style: normal;
+    color: var(--signal);
+    font-weight: 600;
+    margin-left: 0.18rem;
+  }
+  .hd__mark { display: inline-flex; }
+  .hd__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .hd__link {
+    font-size: 0.93rem;
+    color: var(--t-mute-dark);
+    transition: color 0.15s ease;
+  }
+  .hd__link:hover { color: #fff; }
+  .hd__link.is-active { color: var(--signal); }
+  .hd__cta { padding: 0.55rem 1.1rem; }
+
+  .hd__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 8px;
+    cursor: pointer;
+  }
+  .hd__toggle span {
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  @media (max-width: 860px) {
+    .hd__toggle { display: flex; }
+    .hd__nav {
+      position: fixed;
+      inset: 64px 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 0.5rem var(--pad) 1.5rem;
+      transform: translateY(-120%);
+      transition: transform 0.25s ease;
+    }
+    .hd__nav.is-open { transform: none; }
+    .hd__link {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 1rem;
+    }
+    .hd__cta { margin-top: 1rem; justify-content: center; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-menu]");
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+</script>

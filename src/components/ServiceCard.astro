@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  spec: string;
+  body: string;
+  icon: string;
+}
+const { title, spec, body, icon } = Astro.props;
+
+const paths: Record<string, string> = {
+  radio: "M4 13a8 8 0 0 1 16 0M7.5 13a4.5 4.5 0 0 1 9 0M12 13v0M9 20h6",
+  sat: "M5 13 11 7M8 4l3 3M4 19a8 8 0 0 0 8-8M13 14l5 5M16 11l3 3",
+  voip: "M5 4h4l1 5-2 1a11 11 0 0 0 5 5l1-2 5 1v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z",
+  cell: "M4 12a8 8 0 0 1 16 0M7 12a5 5 0 0 1 10 0M11 13l1-7 1 7a2 2 0 1 1-2 0Z",
+  net: "M6 6h4v4H6zM14 14h4v4h-4zM10 8h8M8 10v6",
+  cctv: "M3 7l13-3 1 4-13 3zM4 11l9-2M7 13v4a2 2 0 0 0 2 2",
+  link: "M9 12a3 3 0 0 1 3-3h3a3 3 0 0 1 0 6M15 12a3 3 0 0 1-3 3H9a3 3 0 0 1 0-6",
+  pc: "M4 5h16v10H4zM2 19h20M9 15l-1 4M15 15l1 4",
+};
+---
+
+<article class="svc card" data-reveal>
+  <span class="svc__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d={paths[icon] ?? paths.radio} />
+    </svg>
+  </span>
+  <h3 class="svc__title">{title}</h3>
+  <p class="svc__spec">{spec}</p>
+  <p class="svc__body">{body}</p>
+</article>
+
+<style>
+  .svc { display: flex; flex-direction: column; gap: 0.5rem; }
+  .svc__icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r);
+    background: var(--signal-soft);
+    color: var(--signal-deep);
+    margin-bottom: 0.4rem;
+  }
+  .svc__title { margin-top: 0.2rem; }
+  .svc__spec {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--cyan);
+    filter: brightness(0.82);
+  }
+  .svc__body { font-size: 0.95rem; color: var(--t-mute-light); margin-top: 0.2rem; }
+</style>

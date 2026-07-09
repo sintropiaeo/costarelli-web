@@ -1,0 +1,31 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  sub?: string;
+}
+const { eyebrow, title, sub } = Astro.props;
+---
+
+<section class="ph on-dark">
+  <div class="container">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 class="ph__title">{title}</h1>
+    {sub && <p class="lead ph__sub">{sub}</p>}
+  </div>
+</section>
+
+<style>
+  .ph {
+    background: var(--ink);
+    color: var(--t-on-dark);
+    padding-block: clamp(3rem, 8vw, 5.5rem);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .ph__title {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    color: #fff;
+    margin: 1rem 0 0.8rem;
+  }
+  .ph__sub { max-width: 56ch; }
+</style>

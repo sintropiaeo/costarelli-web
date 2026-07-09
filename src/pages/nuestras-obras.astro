@@ -1,0 +1,81 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { whatsappUrl } from "../config";
+
+// Placeholders: reemplazá title/tag por obras reales y agregá la foto en /public/obras
+const works = [
+  { t: "Enlace satelital — finca rural", tag: "Internet satelital" },
+  { t: "Red de radios para flota", tag: "VHF / UHF" },
+  { t: "CCTV en planta industrial", tag: "Cámaras IP" },
+  { t: "Repetidora de celular en depósito", tag: "Amplificación" },
+  { t: "Enlace punto a punto entre sedes", tag: "Inalámbrico" },
+  { t: "Telefonía IP multisede", tag: "VOIP" },
+];
+---
+
+<Base
+  title="Nuestras obras"
+  description="Instalaciones y proyectos realizados por Costarelli Telecomunicaciones: enlaces satelitales, redes de radio, CCTV y telefonía IP en Mendoza y la región."
+>
+  <PageHero
+    eyebrow="Trabajos realizados"
+    title="Nuestras obras"
+    sub="Una muestra de instalaciones en campo, industria y ciudad. Si querés referencias de un rubro puntual, escribinos."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery">
+        {works.map((w) => (
+          <figure class="shot" data-reveal>
+            <div class="shot__img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <circle cx="9" cy="11" r="2" />
+                <path d="m4 18 5-4 4 3 3-2 4 3" />
+              </svg>
+            </div>
+            <figcaption>
+              <span class="shot__tag">{w.tag}</span>
+              <h3>{w.t}</h3>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <p class="hint muted" data-reveal>
+        <!-- TODO: cargar fotos reales en /public/obras y reemplazar los marcadores -->
+        Las imágenes son marcadores: subí las fotos reales de tus trabajos para
+        que esta sección venda sola.
+      </p>
+
+      <div class="cta card" data-reveal>
+        <h3>¿Tenés un proyecto en marcha?</h3>
+        <a href={whatsappUrl} class="btn btn--primary" target="_blank" rel="noopener">Pedir referencias</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .shot { margin: 0; border: 1px solid var(--line-light); border-radius: var(--r-lg); overflow: hidden; background: var(--paper-2); }
+  .shot__img {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    color: var(--t-mute-light);
+    background: repeating-linear-gradient(135deg, #e8edf1 0 12px, #eef2f5 12px 24px);
+  }
+  .shot figcaption { padding: 1.1rem 1.2rem 1.3rem; }
+  .shot__tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal-deep); }
+  .shot h3 { font-size: 1.05rem; margin-top: 0.4rem; }
+  .muted { color: var(--t-mute-light); font-size: 0.95rem; }
+  .hint { margin-top: 1.5rem; max-width: 56ch; }
+  .cta { margin-top: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .cta:hover { transform: none; }
+
+  @media (max-width: 820px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .gallery { grid-template-columns: 1fr; } .cta { flex-direction: column; align-items: flex-start; } }
+</style>

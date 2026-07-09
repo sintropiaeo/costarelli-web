@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { site, whatsappUrl } from "../config";
+---
+
+<Base
+  title="Contacto"
+  description="Contactá a Costarelli Telecomunicaciones en Mendoza. WhatsApp, teléfono, email y ubicación en Pedro B. Palacios 2586."
+>
+  <PageHero
+    eyebrow="Hablemos"
+    title="Contacto"
+    sub="Respondemos rápido por WhatsApp. También podés escribirnos por mail o acercarte a nuestra sede."
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="contact__info" data-reveal>
+        <a href={whatsappUrl} class="row" target="_blank" rel="noopener">
+          <span class="row__k">WhatsApp</span>
+          <span class="row__v">Escribinos ahora →</span>
+        </a>
+        <a href={`tel:${site.phoneTel}`} class="row">
+          <span class="row__k">Teléfono</span>
+          <span class="row__v">{site.phoneDisplay}</span>
+        </a>
+        <a href={`mailto:${site.email}`} class="row">
+          <span class="row__k">Email</span>
+          <span class="row__v row__v--mail">{site.email}</span>
+        </a>
+        <a href={site.mapsLink} class="row" target="_blank" rel="noopener">
+          <span class="row__k">Dirección</span>
+          <span class="row__v">{site.address}</span>
+        </a>
+
+        <div class="hours">
+          <span class="eyebrow">Horario de atención</span>
+          <p class="muted">Lunes a viernes — completar horario.</p>
+        </div>
+      </div>
+
+      <div class="contact__map" data-reveal>
+        <iframe
+          title="Ubicación de Costarelli Telecomunicaciones"
+          src={site.mapsEmbed}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: start; }
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line-light);
+    transition: padding-left 0.15s ease;
+  }
+  .row:hover { padding-left: 0.5rem; }
+  .row__k { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-mute-light); }
+  .row__v { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+  .row__v--mail { font-size: 0.98rem; word-break: break-word; }
+  .hours { margin-top: 1.6rem; }
+  .muted { color: var(--t-mute-light); margin-top: 0.4rem; }
+
+  .contact__map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 1px solid var(--line-light);
+    border-radius: var(--r-lg);
+  }
+
+  @media (max-width: 820px) { .contact { grid-template-columns: 1fr; } }
+</style>
