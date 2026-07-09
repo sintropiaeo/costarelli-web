@@ -17,7 +17,9 @@ const { eyebrow, title, sub } = Astro.props;
 
 <style>
   .ph {
-    background: var(--ink);
+    background:
+      radial-gradient(48% 120% at 88% 0%, rgba(242, 162, 74, 0.12), transparent 60%),
+      var(--ink);
     color: var(--t-on-dark);
     padding-block: clamp(3rem, 8vw, 5.5rem);
     border-bottom: 1px solid var(--line-dark);

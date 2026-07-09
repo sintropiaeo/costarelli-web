@@ -1,19 +1,13 @@
 ---
 import { nav, whatsappUrl } from "../config";
+import BrandLogo from "./BrandLogo.astro";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="hd">
   <div class="container hd__bar">
     <a href="/" class="hd__brand" aria-label="Costarelli Telecomunicaciones — Inicio">
-      <span class="hd__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28">
-          <circle cx="16" cy="18" r="3" fill="#f2a24a" />
-          <path d="M11 14 a7 7 0 0 1 10 0" fill="none" stroke="#f2a24a" stroke-width="2" stroke-linecap="round"/>
-          <path d="M8 11 a11 11 0 0 1 16 0" fill="none" stroke="#5fb7c9" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-        </svg>
-      </span>
-      <span class="hd__name">Costarelli<em>Telecom</em></span>
+      <BrandLogo />
     </a>
 
     <button class="hd__toggle" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
@@ -48,21 +42,9 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     height: 64px;
   }
   .hd__brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: #fff;
   }
-  .hd__name em {
-    font-style: normal;
-    color: var(--signal);
-    font-weight: 600;
-    margin-left: 0.18rem;
-  }
-  .hd__mark { display: inline-flex; }
   .hd__nav {
     display: flex;
     align-items: center;
