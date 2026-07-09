@@ -1,0 +1,41 @@
+---
+// Motivo de fondo: líneas de contorno tipo "mapa topográfico / alcance de señal".
+// Se usa como capa sutil detrás del contenido en secciones oscuras,
+// para dar un hilo visual común a todo el sitio (no es decoración suelta:
+// son literalmente curvas de alcance, como un mapa de cobertura).
+interface Props {
+  flip?: boolean;
+  speed?: number;
+}
+const { flip = false, speed = 0.06 } = Astro.props;
+---
+
+<svg
+  class={`contour ${flip ? "contour--flip" : ""}`}
+  viewBox="0 0 1200 500"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  data-parallax={speed}
+>
+  <g fill="none" stroke="#f2a24a" stroke-width="1">
+    <path d="M-50 420 C 200 340, 380 460, 620 380 S 1000 300, 1260 360" opacity="0.10"/>
+    <path d="M-50 340 C 220 260, 400 380, 640 300 S 1020 220, 1260 280" opacity="0.14"/>
+    <path d="M-50 260 C 240 180, 420 300, 660 220 S 1040 140, 1260 200" opacity="0.10"/>
+  </g>
+  <g fill="none" stroke="#5fb7c9" stroke-width="1">
+    <path d="M-50 180 C 260 100, 440 220, 680 140 S 1060 60, 1260 120" opacity="0.08"/>
+  </g>
+</svg>
+
+<style>
+  .contour {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .contour--flip {
+    transform: scaleY(-1);
+  }
+</style>

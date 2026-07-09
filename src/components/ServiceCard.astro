@@ -4,8 +4,9 @@ interface Props {
   spec: string;
   body: string;
   icon: string;
+  index: number;
 }
-const { title, spec, body, icon } = Astro.props;
+const { title, spec, body, icon, index } = Astro.props;
 
 const paths: Record<string, string> = {
   radio: "M4 13a8 8 0 0 1 16 0M7.5 13a4.5 4.5 0 0 1 9 0M12 13v0M9 20h6",
@@ -17,39 +18,61 @@ const paths: Record<string, string> = {
   link: "M9 12a3 3 0 0 1 3-3h3a3 3 0 0 1 0 6M15 12a3 3 0 0 1-3 3H9a3 3 0 0 1 0-6",
   pc: "M4 5h16v10H4zM2 19h20M9 15l-1 4M15 15l1 4",
 };
+const n = String(index + 1).padStart(2, "0");
 ---
 
-<article class="svc card" data-reveal>
-  <span class="svc__icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
-      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<article class="svc" data-reveal>
+  <div class="svc__head">
+    <span class="svc__n">{n}</span>
+    <svg class="svc__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d={paths[icon] ?? paths.radio} />
     </svg>
-  </span>
+  </div>
   <h3 class="svc__title">{title}</h3>
   <p class="svc__spec">{spec}</p>
   <p class="svc__body">{body}</p>
 </article>
 
 <style>
-  .svc { display: flex; flex-direction: column; gap: 0.5rem; }
-  .svc__icon {
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--r);
-    background: var(--signal-soft);
-    color: var(--signal-deep);
-    margin-bottom: 0.4rem;
+  .svc {
+    position: relative;
+    padding: 1.7rem 1.6rem 1.5rem;
+    border-top: 2px solid var(--signal);
+    background: var(--paper-2);
+    transition: background 0.18s ease;
   }
-  .svc__title { margin-top: 0.2rem; }
+  .svc::after {
+    content: "";
+    position: absolute;
+    inset: 2px 0 0 0;
+    border-left: 1px solid var(--line-light);
+    border-right: 1px solid var(--line-light);
+    border-bottom: 1px solid var(--line-light);
+    pointer-events: none;
+  }
+  .svc:hover { background: #fff; }
+
+  .svc__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--signal-deep);
+    margin-bottom: 1rem;
+  }
+  .svc__n {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--t-mute-light);
+  }
+  .svc__title { margin-top: 0.1rem; }
   .svc__spec {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--cyan);
-    filter: brightness(0.82);
+    letter-spacing: 0.03em;
+    color: var(--signal-deep);
+    margin-top: 0.35rem;
   }
-  .svc__body { font-size: 0.95rem; color: var(--t-mute-light); margin-top: 0.2rem; }
+  .svc__body { font-size: 0.95rem; color: var(--t-mute-light); margin-top: 0.6rem; }
 </style>

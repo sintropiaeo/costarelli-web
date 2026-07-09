@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import SignalRings from "../components/SignalRings.astro";
 import ServiceCard from "../components/ServiceCard.astro";
+import Contour from "../components/Contour.astro";
 import { site, whatsappUrl } from "../config";
 import { services } from "../data/services";
 
@@ -21,10 +22,11 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
   description="Radiocomunicaciones, internet satelital, redes y CCTV en Mendoza. Empresa de telecomunicaciones con más de 40 años de trayectoria. Atención por WhatsApp."
 >
   <!-- HERO -->
-  <section class="hero on-dark">
+  <section class="hero on-dark" data-signal-node="Inicio">
+    <Contour speed={0.05} />
     <div class="container hero__grid">
       <div class="hero__text" data-reveal>
-        <span class="eyebrow">Radiocomunicaciones · Telecom · Mendoza</span>
+        <span class="eyebrow" data-tuner>Radiocomunicaciones · Telecom · Mendoza</span>
         <h1 class="hero__title">Señal donde<br />otros no llegan.</h1>
         <p class="lead">
           Desde {site.since} conectamos y protegemos operaciones en todo Cuyo:
@@ -52,10 +54,10 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
   </section>
 
   <!-- SERVICIOS -->
-  <section class="section" id="servicios">
+  <section class="section" id="servicios" data-signal-node="Servicios">
     <div class="container">
       <header class="head" data-reveal>
-        <span class="eyebrow">Qué hacemos</span>
+        <span class="eyebrow" data-flicker>Qué hacemos</span>
         <h2>Una sola empresa para toda tu conectividad</h2>
         <p class="lead">
           Vendemos, instalamos y mantenemos. No tercerizamos: el mismo equipo
@@ -63,7 +65,7 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
         </p>
       </header>
       <div class="grid grid--svc">
-        {services.slice(0, 6).map((s) => <ServiceCard {...s} />)}
+        {services.slice(0, 6).map((s, i) => <ServiceCard {...s} index={i} />)}
       </div>
       <div class="head__more" data-reveal>
         <a href="/servicios" class="btn btn--ghost">Ver todos los servicios →</a>
@@ -71,11 +73,12 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
     </div>
   </section>
 
-  <!-- BANDA "DONDE NO LLEGA" -->
-  <section class="section section--dark on-dark feature">
+  <!-- BANDA OSCURA: "por qué satelital" + sectores, un mismo lienzo continuo -->
+  <section class="section section--dark on-dark feature" data-signal-node="Cobertura">
+    <Contour flip speed={0.1} />
     <div class="container feature__grid">
       <div data-reveal>
-        <span class="eyebrow">Por qué satelital</span>
+        <span class="eyebrow" data-flicker>Por qué satelital</span>
         <h2>Cuando el cable y el celular se terminan, empieza nuestro trabajo.</h2>
       </div>
       <div data-reveal>
@@ -88,13 +91,10 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
         <a href="/nuestras-obras" class="btn btn--primary feature__btn">Ver obras realizadas</a>
       </div>
     </div>
-  </section>
 
-  <!-- SECTORES -->
-  <section class="section">
-    <div class="container">
-      <header class="head" data-reveal>
-        <span class="eyebrow">Quiénes nos eligen</span>
+    <div class="container sectors-wrap">
+      <header class="head head--dark" data-reveal>
+        <span class="eyebrow" data-flicker>Quiénes nos eligen</span>
         <h2>Sectores que confían en Costarelli</h2>
       </header>
       <ul class="sectors" data-reveal>
@@ -110,17 +110,19 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
     </div>
   </section>
 
-  <!-- CTA FINAL -->
-  <section class="section section--dark on-dark cta">
-    <div class="container cta__inner" data-reveal>
-      <h2>Contanos qué necesitás resolver.</h2>
-      <p class="lead">
-        Te asesoramos sin compromiso y armamos la solución a la medida de tu
-        operación.
-      </p>
-      <div class="cta__btns">
-        <a href={whatsappUrl} class="btn btn--primary" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="/contacto" class="btn btn--ghost">Otras formas de contacto</a>
+  <!-- CTA FINAL: tarjeta que flota sobre el límite con el footer, no otro bloque plano -->
+  <section class="cta-zone" data-signal-node="Contacto">
+    <div class="container">
+      <div class="cta" data-reveal>
+        <h2>Contanos qué necesitás resolver.</h2>
+        <p class="lead">
+          Te asesoramos sin compromiso y armamos la solución a la medida de tu
+          operación.
+        </p>
+        <div class="cta__btns">
+          <a href={whatsappUrl} class="btn btn--primary" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="/contacto" class="btn btn--ghost">Otras formas de contacto</a>
+        </div>
       </div>
     </div>
   </section>
@@ -128,16 +130,9 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
 
 <style>
   /* Hero */
-  .hero {
-    background:
-      radial-gradient(58% 70% at 82% 12%, rgba(242, 162, 74, 0.13), transparent 62%),
-      radial-gradient(50% 60% at 8% 100%, rgba(95, 183, 201, 0.07), transparent 60%),
-      var(--ink);
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    padding-bottom: 0;
-    overflow: hidden;
-  }
+  .hero { position: relative; background: var(--ink); padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 0; overflow: hidden; }
   .hero__grid {
+    position: relative;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
@@ -155,6 +150,7 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
   .hero__art { display: grid; place-items: center; }
 
   .hero__strip {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
@@ -172,30 +168,32 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
   /* Encabezados de sección */
   .head { max-width: 60ch; margin-bottom: 2.5rem; }
   .head h2 { margin: 0.8rem 0 0.8rem; }
+  .head--dark h2 { color: #fff; }
   .head__more { margin-top: 2.5rem; }
 
-  .grid { display: grid; gap: 1.2rem; }
+  .grid { display: grid; gap: 1px; background: var(--line-light); border: 1px solid var(--line-light); }
   .grid--svc { grid-template-columns: repeat(3, 1fr); }
 
-  /* Feature band */
-  .feature__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  /* Banda oscura combinada */
+  .feature { position: relative; overflow: hidden; padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .feature__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
   .feature__grid h2 { color: #fff; margin-top: 0.8rem; }
   .feature__btn { margin-top: 1.8rem; }
+  .sectors-wrap { position: relative; margin-top: clamp(4rem, 8vw, 6rem); padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line-dark); }
 
-  /* Sectores */
+  /* Sectores — placa oscura, no tarjetas claras sueltas en medio de la banda */
   .sectors {
     list-style: none;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1px;
-    background: var(--line-light);
-    border: 1px solid var(--line-light);
-    border-radius: var(--r-lg);
-    overflow: hidden;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
   }
   .sectors__item {
-    background: var(--paper-2);
+    background: var(--ink-2);
+    color: var(--t-on-dark);
     padding: 1.4rem 1.5rem;
     font-family: var(--font-display);
     font-weight: 600;
@@ -218,22 +216,38 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--t-mute-light);
+    color: var(--t-mute-dark);
   }
   .brands__row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
   .brands__chip {
-    border: 1px solid var(--line-light);
+    border: 1px solid var(--line-dark);
     border-radius: 999px;
     padding: 0.5rem 1.2rem;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.95rem;
+    color: var(--t-on-dark);
   }
 
-  /* CTA */
-  .cta__inner { text-align: center; max-width: 46ch; margin-inline: auto; }
-  .cta__inner h2 { color: #fff; }
-  .cta__inner .lead { margin: 1rem auto 0; }
+  /* CTA flotante sobre el límite hacia el footer */
+  .cta-zone {
+    background: var(--paper);
+    padding-top: clamp(3rem, 7vw, 5rem);
+    margin-bottom: -1px;
+  }
+  .cta {
+    position: relative;
+    text-align: center;
+    max-width: 56ch;
+    margin-inline: auto;
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--r-lg);
+    padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+    box-shadow: 0 24px 60px -20px rgba(10, 24, 38, 0.45);
+    transform: translateY(50%);
+  }
+  .cta h2 { color: #fff; }
+  .cta .lead { margin: 1rem auto 0; color: var(--t-mute-dark); }
   .cta__btns { display: flex; gap: 0.8rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
@@ -245,9 +259,66 @@ const brands = ["Motorola", "BGH", "Tesacom", "Multiradio"];
     .hero__grid { grid-template-columns: 1fr; }
     .hero__art { order: -1; max-width: 320px; margin-inline: auto; }
     .hero__strip { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .cta { transform: translateY(35%); }
   }
   @media (max-width: 520px) {
     .grid--svc { grid-template-columns: 1fr; }
     .sectors { grid-template-columns: 1fr; }
   }
+
+  /* Efecto "sintonía" en el eyebrow del hero */
+  .eyebrow.is-tuning { opacity: 0.82; }
+  .eyebrow.is-locked {
+    color: var(--signal);
+    text-shadow: 0 0 14px rgba(242, 162, 74, 0.55);
+    transition: color 0.35s ease, text-shadow 0.35s ease;
+  }
 </style>
+
+<script>
+  function tuneIn() {
+    const el = document.querySelector("[data-tuner]");
+    if (!(el instanceof HTMLElement)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const final = el.textContent || "";
+    const frames = [
+      "88.1 MHz — buscando señal",
+      "94.3 MHz — buscando señal",
+      "101.7 MHz — buscando señal",
+      "147.2 MHz — señal encontrada",
+    ];
+    // cada paso tarda un poco más que el anterior: simula una sintonía
+    // que va frenando hasta encontrar la emisora, no un parpadeo parejo.
+    const delays = [230, 260, 320, 480];
+    el.textContent = frames[0];
+    el.classList.add("is-tuning");
+
+    let i = 0;
+    function step() {
+      const wait = delays[i] ?? 300;
+      setTimeout(() => {
+        i++;
+        if (i >= frames.length) {
+          // sostiene "señal encontrada" un momento antes de asentarse
+          setTimeout(() => {
+            el.textContent = final;
+            el.classList.remove("is-tuning");
+            el.classList.add("is-locked");
+            setTimeout(() => el.classList.remove("is-locked"), 900);
+          }, 420);
+          return;
+        }
+        el.textContent = frames[i];
+        step();
+      }, wait);
+    }
+    step();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tuneIn);
+  } else {
+    tuneIn();
+  }
+</script>

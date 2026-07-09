@@ -19,7 +19,7 @@ import { services } from "../data/services";
   <section class="section">
     <div class="container">
       <div class="grid grid--svc">
-        {services.map((s) => <ServiceCard {...s} />)}
+        {services.map((s, i) => <ServiceCard {...s} index={i} />)}
       </div>
 
       <div class="note card" data-reveal>
@@ -38,7 +38,7 @@ import { services } from "../data/services";
 </Base>
 
 <style>
-  .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(3, 1fr); }
+  .grid { display: grid; gap: 1px; background: var(--line-light); border: 1px solid var(--line-light); grid-template-columns: repeat(4, 1fr); }
   .note {
     margin-top: 2.5rem;
     display: flex;
@@ -55,7 +55,7 @@ import { services } from "../data/services";
   .note .btn { flex: none; }
   .note:hover { transform: none; }
 
-  @media (max-width: 900px) { .grid--svc { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1000px) { .grid--svc { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 700px) { .note { flex-direction: column; align-items: flex-start; } }
-  @media (max-width: 520px) { .grid--svc { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .grid--svc { grid-template-columns: 1fr; } }
 </style>

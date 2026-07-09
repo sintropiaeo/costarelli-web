@@ -1,0 +1,184 @@
+---
+// Hilo de señal: se comporta como una línea de transmisión con
+// "repetidoras" (nodos) que se van encendiendo a medida que cada
+// sección de la página entra en pantalla, y una barra que se llena
+// como el progreso de una transmisión. Es decorativo (aria-hidden) y
+// solo aparece si la página marcó al menos 2 secciones con
+// data-signal-node="Nombre". Si una página no marca secciones, el
+// hilo simplemente no se muestra — no rompe nada en páginas nuevas.
+---
+
+<div class="strack" data-signal-track hidden aria-hidden="true">
+  <span class="strack__label" data-signal-label></span>
+  <div class="strack__track">
+    <div class="strack__fill" data-signal-fill></div>
+    <span class="strack__glint" aria-hidden="true"></span>
+    <ul class="strack__nodes" data-signal-nodes></ul>
+  </div>
+</div>
+
+<style>
+  .strack[hidden] {
+    display: none !important;
+  }
+  .strack {
+    position: fixed;
+    left: clamp(14px, 2.6vw, 30px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 9px;
+    border-radius: 999px;
+    background: rgba(10, 24, 38, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .strack__label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-mute-dark);
+    white-space: nowrap;
+    max-height: 110px;
+    overflow: hidden;
+  }
+  .strack__track {
+    position: relative;
+    width: 2px;
+    flex: 1;
+    min-height: 130px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+  }
+  .strack__fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    background: var(--signal);
+    border-radius: 2px;
+    transition: height 0.25s linear;
+  }
+  .strack__nodes {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .strack :global(.strack__node) {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    transform: translateX(-3.5px);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .strack :global(.strack__node.is-active) {
+    background: var(--signal);
+    box-shadow: 0 0 0 5px rgba(242, 162, 74, 0.22);
+    transform: translateX(-3.5px) scale(1.2);
+  }
+
+  .strack__glint {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    transform: translate(-50%, 0);
+    animation: strack-glint 3.6s linear infinite;
+    animation-delay: 1.8s;
+  }
+  @keyframes strack-glint {
+    0%   { top: 0%;   opacity: 0; }
+    8%   { opacity: .85; }
+    50%  { opacity: .3; }
+    92%  { opacity: .85; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @media (max-width: 900px) {
+    .strack { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strack__fill { transition: none; }
+    .strack__glint { display: none; }
+  }
+</style>
+
+<script>
+  function initSignalTrack() {
+    const root = document.querySelector("[data-signal-track]");
+    if (!(root instanceof HTMLElement)) return;
+    const targets = Array.from(document.querySelectorAll("[data-signal-node]"));
+    if (targets.length < 2) return;
+
+    const nodesList = root.querySelector("[data-signal-nodes]");
+    const label = root.querySelector("[data-signal-label]");
+    const fill = root.querySelector("[data-signal-fill]");
+    if (!nodesList) return;
+
+    const dots = targets.map((t) => {
+      const li = document.createElement("li");
+      li.className = "strack__node";
+      nodesList.appendChild(li);
+      return { el: li, text: t.getAttribute("data-signal-node") || "", target: t };
+    });
+
+    root.hidden = false;
+    if (label && dots[0]) label.textContent = dots[0].text;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const d = dots.find((x) => x.target === e.target);
+          if (!d) continue;
+          dots.forEach((x) => x.el.classList.remove("is-active"));
+          d.el.classList.add("is-active");
+          if (label) label.textContent = d.text;
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    dots.forEach((d) => io.observe(d.target));
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        if (fill instanceof HTMLElement) fill.style.height = pct + "%";
+        ticking = false;
+      });
+    }
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSignalTrack);
+  } else {
+    initSignalTrack();
+  }
+</script>

@@ -26,10 +26,12 @@
       />
     ))}
 
-    <!-- anillos que pulsan -->
+    <!-- anillos que pulsan (loop ambiente) -->
     <circle class="pulse p1" cx="260" cy="260" fill="none" stroke="#f2a24a" stroke-width="1.5" />
     <circle class="pulse p2" cx="260" cy="260" fill="none" stroke="#f2a24a" stroke-width="1.5" />
     <circle class="pulse p3" cx="260" cy="260" fill="none" stroke="#f2a24a" stroke-width="1.5" />
+    <!-- destello único: coincide con el momento en que la sintonía "encuentra" la señal -->
+    <circle class="burst" cx="260" cy="260" r="60" fill="none" stroke="#f2a24a" stroke-width="2" />
 
     <!-- antena / transmisor -->
     <g stroke="#f2a24a" stroke-width="2.5" fill="none" stroke-linecap="round">
@@ -61,11 +63,23 @@
   .p2 { animation: ring 4s ease-out infinite 1.33s; }
   .p3 { animation: ring 4s ease-out infinite 2.66s; }
 
+  .burst {
+    transform-origin: 260px 260px;
+    opacity: 0;
+    animation: burst 900ms ease-out 1700ms 1 both;
+  }
+
   @keyframes ring {
     0%   { r: 60px;  opacity: 0.9; }
     100% { r: 245px; opacity: 0; }
   }
+  @keyframes burst {
+    0%   { r: 55px;  opacity: 0;   stroke-width: 3; }
+    15%  { opacity: 0.9; }
+    100% { r: 250px; opacity: 0; stroke-width: 0.5; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .pulse { display: none; }
+    .burst { display: none; }
   }
 </style>

@@ -1,13 +1,12 @@
 ---
 import { site, nav, whatsappUrl } from "../config";
-import BrandLogo from "./BrandLogo.astro";
 const year = new Date().getFullYear();
 ---
 
 <footer class="ft">
   <div class="container ft__grid">
     <div class="ft__brand">
-      <BrandLogo />
+      <span class="ft__name">Costarelli<em>Telecom</em></span>
       <p class="ft__tag">
         Radiocomunicaciones, conectividad satelital y seguridad electrónica en
         Mendoza desde {site.since}.
@@ -39,7 +38,7 @@ const year = new Date().getFullYear();
     background: var(--ink);
     color: var(--t-mute-dark);
     border-top: 1px solid var(--line-dark);
-    padding-top: clamp(3rem, 7vw, 5rem);
+    padding-top: clamp(9rem, 15vw, 12rem);
   }
   .ft__grid {
     display: grid;
@@ -47,7 +46,14 @@ const year = new Date().getFullYear();
     gap: 2.5rem;
     padding-bottom: 3rem;
   }
-  .ft__tag { margin-top: 1rem; font-size: 0.95rem; max-width: 38ch; }
+  .ft__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fff;
+  }
+  .ft__name em { font-style: normal; color: var(--signal); }
+  .ft__tag { margin-top: 0.8rem; font-size: 0.95rem; max-width: 38ch; }
   .ft__h {
     font-family: var(--font-mono);
     font-size: 0.72rem;
